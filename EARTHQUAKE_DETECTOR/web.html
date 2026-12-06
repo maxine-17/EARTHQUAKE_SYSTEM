@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Glass</title>
   <link rel="stylesheet" href="building.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <nav class="menu glass">
@@ -25,26 +26,42 @@
         M149 149L155 149L164 218L222 141L228 141L166 233L160 233Z"/>
     </svg>
     <a href="#" data-page="home" class="active">Home</a>
-    <a href="#" data-page="alerts">Alerts</a>
     <a href="#" data-page="building">Building</a>
-    <a href="#" data-page="floors">Floors</a>
     <a href="#" data-page="info">Graphs</a>
   </nav>
 
   <button id="themeBtn" class="round glass">🌙</button>
 
   <section id="home" class="page glass show"><h1>Home</h1><p>Welcome.</p></section>
-  <section id="alerts" class="page glass"><h1>Alerts</h1><p>No alerts.</p></section>
+   <section id="alerts" class="page glass"><h1>Alerts</h1><p>No alerts.</p></section>
   <section id="building" class="page glass"><h1>Building</h1><p>Building info here.</p></section>
   <section id="floors" class="page glass"><h1>Floors</h1><p>Floor list here.</p></section>
 
-  <section id="info" class="page glass">
-    <h1>Graphs</h1>
-    <div class="boxes">
-      <div class="gbox glass">Time Stamp</div>
-      <div class="gbox glass">Motion Graph</div>
+ <section id="info" class="page glass">
+  <h1>Graphs</h1>
+  <div class="boxes">
+    <div class="gbox glass">
+      <div class="gbox-header">
+        <span>Time Stamp &amp; Records</span>
+        <button id="clearLogBtn" class="sim-btn">Clear</button>
+      </div>
+      <ul id="seismicLog"></ul>
     </div>
-  </section>
+
+    <div class="gbox glass">
+      <div class="gbox-header">
+        <span id="graphTitle">Motion Graph (Live)</span>
+        <div class="btn-group">
+          <button id="liveModeBtn" class="sim-btn">Live</button>
+          <button id="testTremorBtn" class="sim-btn">Test Tremor</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="seismicCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
 
   <aside class="info glass">
     <p>INFO HERE</p>
