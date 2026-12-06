@@ -1,11 +1,11 @@
 :root {
   --left: #6B6570;
-  --right:  #6B6570;
+  --right: #6B6570;
   --text: #3b2a25;
   --glass: rgba(255, 255, 255, 0.15);
   --border: rgba(255, 255, 255, 0.3);
   --hover: rgba(255, 255, 255, 0.3);
-  --logo: #000; 
+  --logo: #000;
 }
 
 :root.dark {
@@ -39,7 +39,7 @@ button { font-family: inherit; }
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* theme button*/
+/* theme button */
 .round {
   width: 70px;
   height: 70px;
@@ -51,7 +51,12 @@ button { font-family: inherit; }
 }
 .round:hover { transform: scale(1.08); }
 
-#themeBtn { position: fixed; top: 1rem; right: 1rem; }
+#themeBtn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
 
 /* menu */
 .menu {
@@ -102,8 +107,12 @@ button { font-family: inherit; }
   border-radius: 20px 20px 0 0;
   animation: fade 0.3s;
   overflow: auto;
+  z-index: 4;
 }
-.page.show { display: block; }
+.page.show {
+  display: block;
+  pointer-events: auto;
+}
 @keyframes fade {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -113,10 +122,10 @@ button { font-family: inherit; }
 #building::before {
   content: "";
   position: absolute;
-  inset: 20rem;                             
+  inset: 20rem;
   background: url("USJR_loro.png") center / contain no-repeat;
   opacity: 0.5;
-  z-index: -1;                             
+  z-index: -1;
   pointer-events: none;
 }
 
@@ -134,15 +143,105 @@ button { font-family: inherit; }
   gap: 1.5rem;
   min-height: 0;
 }
+
 .gbox {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
   border-radius: 16px;
-  font-size: 1.2rem;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.gbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: bold;
+  position: relative;
+  z-index: 3;
+}
+
+.btn-group {
+  display: flex;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+#seismicLog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+#seismicLog li {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#seismicLog li:hover {
+  background: var(--hover);
+  transform: translateX(2px);
+}
+
+#seismicLog li.quake {
+  border-color: #e63946;
+  background: rgba(230, 57, 70, 0.2);
   font-weight: bold;
 }
 
-/* info panel  */
+#seismicLog li.selected {
+  outline: 2px solid var(--text);
+}
+
+.sim-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--text);
+  font-weight: bold;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+}
+
+.sim-btn:hover {
+  background: var(--hover);
+}
+
+/* info panel */
 .info {
   position: fixed;
   top: 6rem;
@@ -169,7 +268,10 @@ button { font-family: inherit; }
   background: transparent;
   transition: opacity 0.5s;
 }
-#loader.hide { opacity: 0; pointer-events: none; }
+#loader.hide {
+  display: none;
+  pointer-events: none;
+}
 
 .dots { display: flex; gap: 12px; }
 
@@ -188,7 +290,7 @@ button { font-family: inherit; }
   30% { transform: translateY(-18px); background: #e63946; }
 }
 
-/* blur all letters  */
+/* blur all letters */
 .menu a,
 .page,
 .info {
